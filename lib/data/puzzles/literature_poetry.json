@@ -1,0 +1,61 @@
+{
+  "category": "Literature & Poetry",
+  "puzzles": [
+    {
+      "text": "I wrote I Know Why the Caged Bird Sings.",
+      "author": "Maya Angelou",
+      "era": "1928-2014",
+      "biography": "Maya Angelou was a poet, memoirist, and civil rights activist best known for her series of seven autobiographies.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I wrote the novel Beloved which won the Pulitzer Prize.",
+      "author": "Toni Morrison",
+      "era": "1931-2019",
+      "biography": "Toni Morrison was a novelist who won the Pulitzer Prize for Fiction and the Nobel Prize in Literature.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I wrote Their Eyes Were Watching God during the Harlem Renaissance.",
+      "author": "Zora Neale Hurston",
+      "era": "1891-1960",
+      "biography": "Zora Neale Hurston was an author, anthropologist, and filmmaker who portrayed racial struggles in the early 20th-century American South.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I wrote Invisible Man and won the National Book Award.",
+      "author": "Ralph Ellison",
+      "era": "1914-1994",
+      "biography": "Ralph Ellison was a novelist, literary critic, and scholar best known for his novel Invisible Man.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the poet who wrote The Weary Blues and was a leader of the Harlem Renaissance.",
+      "author": "Langston Hughes",
+      "era": "1902-1967",
+      "biography": "Langston Hughes was a poet, social activist, novelist, and playwright who was one of the earliest innovators of jazz poetry.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I wrote Go Tell It on the Mountain and was a prominent civil rights activist.",
+      "author": "James Baldwin",
+      "era": "1924-1987",
+      "biography": "James Baldwin was a novelist, essayist, playwright, and social critic whose work explores themes of race and sexuality.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I wrote The Color Purple which won both the Pulitzer Prize and National Book Award.",
+      "author": "Alice Walker",
+      "era": "1944-present",
+      "biography": "Alice Walker is an author and activist best known for her novel The Color Purple, which won the Pulitzer Prize for Fiction.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the science fiction author who wrote Kindred and the Parable series.",
+      "author": "Octavia Butler",
+      "era": "1947-2006",
+      "biography": "Octavia Butler was a science fiction writer who was one of the first African American women to gain recognition in the genre.",
+      "difficulty": "Hard"
+    }
+  ]
+}

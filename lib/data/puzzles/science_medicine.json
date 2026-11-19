@@ -1,0 +1,40 @@
+{
+  "category": "Science & Medicine",
+  "puzzles": [
+    {
+      "text": "I am the surgeon who performed the first successful heart surgery.",
+      "author": "Dr. Daniel Hale Williams",
+      "era": "1856-1931",
+      "biography": "Dr. Daniel Hale Williams was a pioneering surgeon who performed the first successful pericardium surgery and founded Provident Hospital.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I discovered over 300 uses for peanuts and revolutionized agriculture.",
+      "author": "George Washington Carver",
+      "era": "1864-1943",
+      "biography": "George Washington Carver was an agricultural scientist who helped farmers through crop rotation and innovative uses for alternative crops.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I developed new techniques for blood storage and plasma preservation.",
+      "author": "Dr. Charles Drew",
+      "era": "1904-1950",
+      "biography": "Dr. Charles Drew was a physician and medical researcher who developed improved techniques for blood storage and created the first blood banks.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the first African American woman physician.",
+      "author": "Dr. Rebecca Lee Crumpler",
+      "era": "1831-1895",
+      "biography": "Dr. Rebecca Lee Crumpler was the first African American woman to earn a medical degree in the United States.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I performed groundbreaking research on cell biology and cancer.",
+      "author": "Dr. Ernest Everett Just",
+      "era": "1883-1941",
+      "biography": "Dr. Ernest Everett Just was a pioneering biologist who made significant contributions to the understanding of cell structure and development.",
+      "difficulty": "Hard"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+Question ID (machine readable),Response ID(machine readable),Response value,Answer requirement,Human-friendly question label
+collects_required_user_data,yes,TRUE,REQUIRED,Does your app collect or share any of the required user data types?
+encrypted_in_transit,yes,TRUE,REQUIRED,Is all of the user data collected by your app encrypted in transit?
+account_creation_username_password,yes,TRUE,MULTIPLE_CHOICE,Which of the following methods of account creation does your app support? Select all that apply / Username and password
+account_creation_username_other_auth,no,FALSE,MULTIPLE_CHOICE,Which of the following methods of account creation does your app support? Select all that apply / Username and other authentication
+account_creation_username_password_other,no,FALSE,MULTIPLE_CHOICE,"Which of the following methods of account creation does your app support? Select all that apply / Username, password, and other authentication"
+account_creation_oauth,no,FALSE,MULTIPLE_CHOICE,Which of the following methods of account creation does your app support? Select all that apply / OAuth
+account_creation_other,no,FALSE,MULTIPLE_CHOICE,Which of the following methods of account creation does your app support? Select all that apply / Other
+account_creation_none,no,FALSE,MULTIPLE_CHOICE,Which of the following methods of account creation does your app support? Select all that apply / My app does not allow users to create an account
+account_creation_description,method_email_password,"Email/password registration using Firebase Authentication with username, email, and password",REQUIRED,Describe the method of account creation that your app supports
+delete_data_link,delete_url,https://phillywebradio.com/delete-account,REQUIRED,Add a link that users can use to request that their account and associated data is deleted
+delete_data_request_yes,yes,TRUE,SINGLE_CHOICE,Do you provide a way for users to request that their data is deleted? / Yes
+delete_data_request_no,no,FALSE,SINGLE_CHOICE,Do you provide a way for users to request that their data is deleted? / No
+delete_data_request_auto,no,FALSE,SINGLE_CHOICE,Do you provide a way for users to request that their data is deleted? / No but user data is automatically deleted within 90 days
+families_data_safety_badge,no,FALSE,OPTIONAL,"Only answer this question if you've indicated that your app's target age group includes children, or you've opted into the Designed for Families program. Do you want to let users know about this commitment in the Data safety section on your store listing?"
+masa_review,no,FALSE,OPTIONAL,"Has your app successfully completed an independent security review, according to the Mobile Application Security Assessment (MASA) framework? Only answer \yes\"" if the review is in good standing."""
+show_masa_badge,no,FALSE,OPTIONAL,Do you want to show this badge on your store listing?
+external_accounts,no,FALSE,SINGLE_CHOICE,Can users login to your app with accounts created outside of the app?
+external_out_of_app_id,no,FALSE,MULTIPLE_CHOICE,How are these accounts created? / Out of app identification (e.g. SIM binding service subscription)
+external_employment,no,FALSE,MULTIPLE_CHOICE,How are these accounts created? / Through employment or enterprise accounts
+external_other,no,FALSE,MULTIPLE_CHOICE,How are these accounts created? / Other
+external_description,not_applicable,Not applicable because all user accounts are created in-app via email/password,OPTIONAL,Describe how these accounts are created
+personal_name,yes,TRUE,REQUIRED,Personal info / Name
+personal_email,yes,TRUE,REQUIRED,Personal info / Email address
+personal_user_ids,yes,TRUE,REQUIRED,Personal info / User IDs
+personal_address,no,FALSE,OPTIONAL,Personal info / Address
+personal_phone,no,FALSE,OPTIONAL,Personal info / Phone number
+personal_race_ethnicity,no,FALSE,OPTIONAL,Personal info / Race and ethnicity
+personal_political_religious,no,FALSE,OPTIONAL,Personal info / Political or religious beliefs
+personal_sexual_orientation,no,FALSE,OPTIONAL,Personal info / Sexual orientation
+personal_other_info,no,FALSE,OPTIONAL,Personal info / Other info
+financial_payment_info,yes,TRUE,OPTIONAL,Financial info / User payment info
+financial_purchase_history,no,FALSE,OPTIONAL,Financial info / Purchase history
+financial_credit_score,no,FALSE,OPTIONAL,Financial info / Credit score
+financial_other,no,FALSE,OPTIONAL,Financial info / Other financial info
+location_approximate,no,FALSE,OPTIONAL,Location / Approximate location
+location_precise,no,FALSE,OPTIONAL,Location / Precise location
+web_browsing_history,no,FALSE,OPTIONAL,Web browsing / Web browsing history
+messages_emails,no,FALSE,OPTIONAL,Messages / Emails
+messages_sms_mms,no,FALSE,OPTIONAL,Messages / SMS or MMS
+messages_other,no,FALSE,OPTIONAL,Messages / Other in-app messages
+photos,no,FALSE,OPTIONAL,Photos and videos / Photos
+videos,no,FALSE,OPTIONAL,Photos and videos / Videos
+audio_voice_recordings,no,FALSE,OPTIONAL,Audio files / Voice or sound recordings
+audio_music_files,no,FALSE,OPTIONAL,Audio files / Music files
+audio_other,no,FALSE,OPTIONAL,Audio files / Other audio files
+health_info,no,FALSE,OPTIONAL,Health and fitness / Health info
+fitness_info,no,FALSE,OPTIONAL,Health and fitness / Fitness info
+contacts,no,FALSE,OPTIONAL,Contacts / Contacts
+calendar_events,no,FALSE,OPTIONAL,Calendar / Calendar events
+app_crash_logs,no,FALSE,OPTIONAL,App info and performance / Crash logs
+app_diagnostics,no,FALSE,OPTIONAL,App info and performance / Diagnostics
+app_other_performance_data,no,FALSE,OPTIONAL,App info and performance / Other app performance data
+files_docs,no,FALSE,OPTIONAL,Files and docs / Files and docs
+app_interactions,no,FALSE,OPTIONAL,App activity / App interactions
+in_app_search_history,no,FALSE,OPTIONAL,App activity / In-app search history
+installed_apps,no,FALSE,OPTIONAL,App activity / Installed apps
+other_user_generated_content,no,FALSE,OPTIONAL,App activity / Other user-generated content
+other_actions,no,FALSE,OPTIONAL,App activity / Other actions
+device_ids,no,FALSE,OPTIONAL,Device or other IDs / Device or other IDs
+name_collected,yes,TRUE,REQUIRED,Data usage and handling (Name) / Is this data collected shared or both/Collected
+name_shared,yes,TRUE,REQUIRED,Data usage and handling (Name) / Is this data collected shared or both/Shared
+name_ephemeral,no,FALSE,OPTIONAL,Data usage and handling (Name) / Is this data processed ephemerally?
+name_optional,no,FALSE,OPTIONAL,"Data usage and handling (Name) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+name_required,yes,TRUE,OPTIONAL,"Data usage and handling (Name) / Is this data required for your app, or can users choose whether it's collected? / Data collection is required (users can't turn off this data collection)"
+name_why_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (Name) / Why is this user data collected? Select all that apply. / App functionality
+name_why_analytics,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data collected? Select all that apply. / Analytics
+name_why_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data collected? Select all that apply. / Developer communications
+name_why_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (Name) / Why is this user data collected? Select all that apply. / Fraud prevention, security, and compliance"
+name_why_personalization,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data collected? Select all that apply. / Personalization
+name_why_account_management,yes,TRUE,OPTIONAL,Data usage and handling (Name) / Why is this user data collected? Select all that apply. / Account management
+name_shared_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (Name) / Why is this user data shared? Select all that apply. / App functionality
+name_shared_analytics,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data shared? Select all that apply. / Analytics
+name_shared_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data shared? Select all that apply. / Developer communications
+name_shared_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (Name) / Why is this user data shared? Select all that apply. / Fraud prevention, security, and compliance"
+name_shared_personalization,no,FALSE,OPTIONAL,Data usage and handling (Name) / Why is this user data shared? Select all that apply. / Personalization
+name_shared_account_management,yes,TRUE,OPTIONAL,Data usage and handling (Name) / Why is this user data shared? Select all that apply. / Account management
+email_collected,yes,TRUE,REQUIRED,Data usage and handling (Email address) / Is this data collected shared or both?/Collected
+email_shared,yes,TRUE,REQUIRED,Data usage and handling (Email address) / Is this data collected shared or both?/Collected
+email_ephemeral,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Is this data processed ephemerally?
+email_optional,no,FALSE,OPTIONAL,"Data usage and handling (Email address) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+email_required,yes,TRUE,OPTIONAL,"Data usage and handling (Email address) / Is this data required for your app, or can users choose whether it's collected? / Data collection is required (users can't turn off this data collection)"
+email_why_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / App functionality
+email_why_analytics,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / Analytics
+email_why_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / Developer communications
+email_why_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / Fraud prevention, security, and compliance"
+email_why_personalization,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / Personalization
+email_why_account_management,yes,TRUE,OPTIONAL,Data usage and handling (Email address) / Why is this user data collected? Select all that apply. / Account management
+email_shared_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / App functionality
+email_shared_analytics,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / Analytics
+email_shared_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / Developer communications
+email_shared_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / Fraud prevention, security, and compliance"
+email_shared_personalization,no,FALSE,OPTIONAL,Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / Personalization
+email_shared_account_management,yes,TRUE,OPTIONAL,Data usage and handling (Email address) / Why is this user data shared? Select all that apply. / Account management
+userid_collected,yes,TRUE,REQUIRED,Data usage and handling (User IDs) / Is this data collected shared or both?/Collected
+userid_shared,yes,TRUE,REQUIRED,Data usage and handling (User IDs) / Is this data collected shared or both?/Shared
+userid_ephemeral,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Is this data processed ephemerally?
+userid_optional,no,FALSE,OPTIONAL,"Data usage and handling (User IDs) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+userid_required,yes,TRUE,OPTIONAL,"Data usage and handling (User IDs) / Is this data required for your app, or can users choose whether it's collected? / Data collection is required (users can't turn off this data collection)"
+userid_why_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / App functionality
+userid_why_analytics,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / Analytics
+userid_why_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / Developer communications
+userid_why_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / Fraud prevention, security, and compliance"
+userid_why_personalization,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / Personalization
+userid_why_account_management,yes,TRUE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data collected? Select all that apply. / Account management
+userid_shared_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / App functionality
+userid_shared_analytics,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / Analytics
+userid_shared_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / Developer communications
+userid_shared_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / Fraud prevention, security, and compliance"
+userid_shared_personalization,no,FALSE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / Personalization
+userid_shared_account_management,yes,TRUE,OPTIONAL,Data usage and handling (User IDs) / Why is this user data shared? Select all that apply. / Account management
+payment_collected,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Is this data collected shared or both?/Collected
+payment_shared,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Is this data collected shared or both?/Shared
+payment_ephemeral,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Is this data processed ephemerally?
+payment_optional,yes,TRUE,OPTIONAL,"Data usage and handling (User payment info) / Is this data required for your app, or can users choose whether it's collected? / Users can choose whether this data is collected"
+payment_required,no,FALSE,OPTIONAL,"Data usage and handling (User payment info) / Is this data required for your app, or can users choose whether it's collected? / Data collection is required (users can't turn off this data collection)"
+payment_why_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data collected? Select all that apply. / App functionality
+payment_why_analytics,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data collected? Select all that apply. / Analytics
+payment_why_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data collected? Select all that apply. / Developer communications
+payment_why_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (User payment info) / Why is this user data is collected? Select all that apply. / Fraud prevention, security, and compliance"
+payment_why_personalization,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data collected? Select all that apply. / Personalization
+payment_why_account_management,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data collected? Select all that apply. / Account management
+payment_shared_app_functionality,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data shared? Select all that apply. / App functionality
+payment_shared_analytics,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data is shared? Select all that apply. / Analytics
+payment_shared_developer_communications,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data is shared? Select all that apply. / Developer communications
+payment_shared_fraud_prevention,yes,TRUE,OPTIONAL,"Data usage and handling (User payment info) / Why is this user data shared? Select all that apply. / Fraud prevention, security, and compliance"
+payment_shared_personalization,no,FALSE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data shared? Select all that apply. / Personalization
+payment_shared_account_management,yes,TRUE,OPTIONAL,Data usage and handling (User payment info) / Why is this user data shared? Select all that apply. / Account management

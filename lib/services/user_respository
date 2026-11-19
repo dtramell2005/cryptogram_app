@@ -1,0 +1,73 @@
+import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:firebase_auth/firebase_auth.dart';
+import '../models/user.dart' as AppUser;
+import 'firebase_auth_service.dart';
+
+class UserRepository {
+  static final FirebaseFirestore _firestore = FirebaseFirestore.instance;
+  
+  // Create a new user using Firebase Auth
+  static Future<AppUser.User?> createUser({
+    required String name, 
+    required String email, 
+    required String password,
+    int skinTone = 1,
+    String gender = 'other',
+    String avatar = 'default',
+  }) async {
+    return await FirebaseAuthService.signUpWithEmail(
+      email: email,
+      password: password,
+      name: name,
+      skinTone: skinTone,
+      gender: gender,
+      avatar: avatar,
+    );
+  }
+
+  // Get all users from Firestore
+  static Future<List<AppUser.User>> getAllUsers() async {
+    try {
+      final querySnapshot = await _firestore.collection('users').get();
+      return querySnapshot.docs
+          .map((doc) => AppUser.User.fromMap(doc.data()))
+          .toList();
+    } catch (e) {
+      print('Error getting all users: $e');
+      return [];
+    }
+  }
+  
+  // Get current user data
+  static Future<AppUser.User?> getCurrentUser() async {
+    final currentUser = FirebaseAuth.instance.currentUser;
+    if (currentUser != null) {
+      return await FirebaseAuthService.getUserData(currentUser.uid);
+    }
+    return null;
+  }
+  
+  // Update user data
+  static Future<void> updateUser(AppUser.User user) async {
+    await FirebaseAuthService.updateUserData(user);
+  }
+  
+  // Get user by email
+  static Future<AppUser.User?> getUserByEmail(String email) async {
+    try {
+      final querySnapshot = await _firestore
+          .collection('users')
+          .where('email', isEqualTo: email)
+          .limit(1)
+          .get();
+      
+      if (querySnapshot.docs.isNotEmpty) {
+        return AppUser.User.fromMap(querySnapshot.docs.first.data());
+      }
+      return null;
+    } catch (e) {
+      print('Error getting user by email: $e');
+      return null;
+    }
+  }
+}

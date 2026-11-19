@@ -1,0 +1,154 @@
+{
+  "project_info": {
+    "project_number": "1091664555570",
+    "project_id": "cryptogram-the-fba-edition",
+    "storage_bucket": "cryptogram-the-fba-edition.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091664555570:android:b4fc33e5975f13d13fd62b",
+        "android_client_info": {
+          "package_name": "com.cryptogram.play"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTAqvi5oZrlDOtqiILO6NjKLAsUSM2j6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091664555570-2asg73chooo161053kb8v35i4nhi1s0j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.template.flutterBoilerplate"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091664555570:android:b75a9f64abc7b6963fd62b",
+        "android_client_info": {
+          "package_name": "com.example.cryptogram_app"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTAqvi5oZrlDOtqiILO6NjKLAsUSM2j6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091664555570-2asg73chooo161053kb8v35i4nhi1s0j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.template.flutterBoilerplate"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091664555570:android:de8348c8c2b27d113fd62b",
+        "android_client_info": {
+          "package_name": "com.example.cryptogram_game"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTAqvi5oZrlDOtqiILO6NjKLAsUSM2j6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091664555570-2asg73chooo161053kb8v35i4nhi1s0j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.template.flutterBoilerplate"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:1091664555570:android:2b317254008a67423fd62b",
+        "android_client_info": {
+          "package_name": "com.template.Cryptogram_Application"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDTAqvi5oZrlDOtqiILO6NjKLAsUSM2j6o"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "1091664555570-pvedrnqpeekrrlhlstkmubupcuk292eo.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "1091664555570-2asg73chooo161053kb8v35i4nhi1s0j.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.template.flutterBoilerplate"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

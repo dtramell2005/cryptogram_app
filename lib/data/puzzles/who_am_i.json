@@ -1,0 +1,103 @@
+{
+  "category": "Who Am I",
+  "puzzles": [
+    {
+      "text": "I am the scientist who found hundreds of uses for peanuts.",
+      "author": "George Washington Carver",
+      "era": "1864-1943",
+      "biography": "George Washington Carver was an agricultural scientist who revolutionized Southern agriculture through his research on peanuts and other crops.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the first woman to become a self made millionaire.",
+      "author": "Madam C.J. Walker",
+      "era": "1867-1919",
+      "biography": "Madam C.J. Walker was an entrepreneur and philanthropist who built a business empire through her line of hair care products.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the conductor of the Underground Railroad.",
+      "author": "Harriet Tubman",
+      "era": "1822-1913",
+      "biography": "Harriet Tubman was an abolitionist who led enslaved people to freedom through the Underground Railroad network.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the first African American to serve on the Supreme Court.",
+      "author": "Thurgood Marshall",
+      "era": "1908-1993",
+      "biography": "Thurgood Marshall was a civil rights lawyer who became the first African American Supreme Court Justice.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the mathematician who helped send astronauts to space.",
+      "author": "Katherine Johnson",
+      "era": "1918-2020",
+      "biography": "Katherine Johnson was a mathematician at NASA whose calculations were critical to the success of early space missions.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the first African American woman to travel to space.",
+      "author": "Mae Jemison",
+      "era": "1956-present",
+      "biography": "Mae Jemison is an engineer, physician, and former NASA astronaut who became the first African American woman in space.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the poet who wrote about dreams deferred.",
+      "author": "Langston Hughes",
+      "era": "1902-1967",
+      "biography": "Langston Hughes was a poet, novelist, and playwright who became a leading voice of the Harlem Renaissance.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the boxer who fought for civil rights outside the ring.",
+      "author": "Muhammad Ali",
+      "era": "1942-2016",
+      "biography": "Muhammad Ali was a professional boxer and activist who refused military service during the Vietnam War and fought for civil rights.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the tennis champion who broke barriers at Wimbledon.",
+      "author": "Althea Gibson",
+      "era": "1927-2003",
+      "biography": "Althea Gibson was a tennis player who became the first Black player to compete and win at Wimbledon and the U.S. Open.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the composer known as the King of Ragtime.",
+      "author": "Scott Joplin",
+      "era": "1868-1917",
+      "biography": "Scott Joplin was a composer and pianist who popularized ragtime music and composed classics like 'The Entertainer.'",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the educator who founded Tuskegee Institute.",
+      "author": "Booker T. Washington",
+      "era": "1856-1915",
+      "biography": "Booker T. Washington was an educator who founded Tuskegee Institute and promoted vocational education for African Americans.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the inventor who improved the incandescent light bulb.",
+      "author": "Lewis Howard Latimer",
+      "era": "1848-1928",
+      "biography": "Lewis Howard Latimer was an inventor who created a longer-lasting carbon filament for light bulbs, making electric lighting practical.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am the Queen of Soul music.",
+      "author": "Aretha Franklin",
+      "era": "1942-2018",
+      "biography": "Aretha Franklin was a singer and songwriter known as the Queen of Soul, famous for hits like 'Respect' and 'Natural Woman.'",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I am the first African American woman to win an Academy Award.",
+      "author": "Hattie McDaniel",
+      "era": "1893-1952",
+      "biography": "Hattie McDaniel was an actress who broke barriers by becoming the first African American to win an Oscar for her role in Gone with the Wind.",
+      "difficulty": "Hard"
+    }
+  ]
+}

@@ -1,0 +1,95 @@
+name: cryptogram_app
+description: "A puzzle game with encrypted messages and customizable avatars."
+publish_to: 'none'
+
+version: 1.0.0+2
+
+environment:
+  sdk: '>=3.8.1 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: ^1.0.8
+  synchronized: ^3.0.0 # Latest version
+  flutter_riverpod: ^2.4.9
+  
+  # Firebase
+  firebase_core: ^5.1.0
+  firebase_auth: ^7.0.1
+  cloud_firestore: ^7.1.0
+  
+  
+  # UI & Graphics
+  flutter_svg: ^2.0.7        # For SVG medal/cup rendering
+  lottie: ^3.3.1             # For confetti animations
+  confetti: ^0.8.0           # New confetti animation package
+  
+  # State Management
+  provider: ^6.0.5           # For state management
+  
+  # Payment Processing
+  flutter_stripe: ^13.0.0    # Stripe payments
+  http: ^1.1.0               # HTTP requests for backend
+  
+  # Advertising
+  google_mobile_ads: ^6.0.0  # Google AdMob integration
+  
+  # Database & Security
+  
+  
+  
+ 
+  # Utilities
+  path_provider: ^2.1.1       # Filesystem paths
+  path: ^1.8.3               # Path manipulation
+  intl: ^0.20.2              # Internationalization
+  image_picker: ^1.1.2       # Avatar customization
+  logger: ^2.0.0             # Debug logging
+  
+  # Newly added for achievement system
+  shared_preferences: ^2.2.2  # For simple local persistence
+
+  email_validator: ^3.0.0    # For email validation
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0       # Improved linting
+  build_runner: ^2.4.6 
+  mockito: ^5.4.0      # For code generation (if needed)
+  flutter_launcher_icons: 0.14.4
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  image_path: "assets/icons/app_icon.png" 
+
+flutter:
+  uses-material-design: true
+  
+  assets:
+    # Achievement assets
+    - assets/medals/
+    - assets/cups/
+    - assets/avatars/male/
+    - assets/avatars/female/
+    - assets/animations/
+    
+    # Puzzle data assets
+    - lib/data/puzzles/
+
+    
+    
+
+
+
+
+
+
+
+
+
+
+
+    

@@ -1,0 +1,145 @@
+{
+  "category": "Famous Quotes",
+  "puzzles": [
+    {
+      "text": "Injustice anywhere is a threat to justice everywhere.",
+      "author": "Martin Luther King Jr.",
+      "era": "1929-1968",
+      "biography": "Baptist minister and civil rights activist who led the American civil rights movement through nonviolent resistance.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I prefer to be true to myself even at the hazard of incurring the ridicule of others.",
+      "author": "Frederick Douglass",
+      "era": "1818-1895",
+      "biography": "Escaped slave who became an abolitionist, orator, and author fighting for freedom and civil rights.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "The true worth of a race must be measured by the character of its womanhood.",
+      "author": "Mary McLeod Bethune",
+      "era": "1875-1955",
+      "biography": "Educator and civil rights leader who founded Bethune-Cookman University and advised presidents on Black affairs.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I had reasoned this out in my mind there was one of two things I had a right to liberty or death.",
+      "author": "Harriet Tubman",
+      "era": "1822-1913",
+      "biography": "Escaped slave who led the Underground Railroad, helping enslaved people reach freedom.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "We must accept finite disappointment but never lose infinite hope.",
+      "author": "Martin Luther King Jr.",
+      "era": "1929-1968",
+      "biography": "Baptist minister and civil rights activist who led the American civil rights movement through nonviolent resistance.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am not tragically colored there is no great sorrow dammed up in my soul.",
+      "author": "Zora Neale Hurston",
+      "era": "1891-1960",
+      "biography": "Author and anthropologist who celebrated Black culture during the Harlem Renaissance.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "A people without the knowledge of their past history is like a tree without roots.",
+      "author": "Carter G. Woodson",
+      "era": "1875-1950",
+      "biography": "Historian known as the Father of Black History who founded Negro History Week, now Black History Month.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I am my ancestors wildest dreams.",
+      "author": "Contemporary Foundational Black American saying",
+      "era": "21st Century",
+      "biography": "Popular phrase celebrating the achievements made possible by ancestors who survived slavery and oppression.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "The way to right wrongs is to shine the light of truth upon them.",
+      "author": "Ida B. Wells",
+      "era": "1862-1931",
+      "biography": "Journalist and civil rights activist who documented lynching and fought for justice and women's suffrage.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I would unite with anybody to do right and with nobody to do wrong.",
+      "author": "Frederick Douglass",
+      "era": "1818-1895",
+      "biography": "Escaped slave who became an abolitionist, orator, and author fighting for freedom and civil rights.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "Faith is taking the first step even when you cannot see the whole staircase.",
+      "author": "Martin Luther King Jr.",
+      "era": "1929-1968",
+      "biography": "Baptist minister and civil rights activist who led the American civil rights movement through nonviolent resistance.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "Sometimes you have to speak up for yourself you cannot rely on others to speak for you.",
+      "author": "John Lewis",
+      "era": "1940-2020",
+      "biography": "Civil rights leader and congressman who fought for voting rights and social justice from the 1960s until his death.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "I would like to be remembered as a person who stood up.",
+      "author": "Rosa Parks",
+      "era": "1913-2005",
+      "biography": "Civil rights activist whose refusal to give up her bus seat sparked the Montgomery Bus Boycott.",
+      "difficulty": "Easy"
+    },
+    {                      
+      "text": "We must accept finite disappointment but never lose infinite hope.",
+      "author": "Martin Luther King Jr.",
+      "era": "1929-1968",
+      "biography": "Baptist minister and civil rights activist who led the American civil rights movement through nonviolent resistance.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "If there is no struggle, there is no progress.",
+      "author": "Frederick Douglass.",
+      "era": "1818-1895",
+      "biography": "Baptist minister and civil rights activist who led the American civil rights movement.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "It's so important to give your all no matter what you do, no matter how many obstacles you face.",
+      "author": "Serena Williams",
+      "era": "1981-present",
+      "biography": "Outside of her dominance in women’s tennis the Serena Williams Fund focuses on education and community development.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "The arc of the moral universe is long, but it bends toward justice.",
+      "author": "Martin Luther King Jr.",
+      "era": "1929-1968",
+      "biography": "Born in Atlanta, GA this civil rights icon championed an end to poverty, discrimination, and racial justice for Foundational Black Americans.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "The way to right wrongs is to turn the light of truth upon them.",
+      "author": "Ida B. Wells",
+      "era": "1862-1931",
+      "biography": "Born in Holly Springs, MS this renowned journalist used her voice to champion anti-lynching in America and was the co-founder of the NAACP.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "We may encounter many defeats, but we must not be defeated",
+      "author": "Maya Angelou",
+      "era": "1928-2014",
+      "biography": "Born Marguerite Annie Johnson in St. Louis, MO. This acclaimed poet and civil rights activist is best known for her series of autobiographies the most well-known being ‘I Know Why the Caged Bird Sings’ published in 1969.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "To be a Negro in this country and to be relatively conscious is to be in a state of rage almost all the time.",
+      "author": "James Baldwin",
+      "era": "1924-1987",
+      "biography": "Born in Harlem, NY, this writer used his pen to fight for civil rights and social justice for Foundational Black Americans. His most seminal work being ‘Go Tell It on the Mountain', published in 1953.",
+      "difficulty": "Hard"
+    }
+  ]
+}

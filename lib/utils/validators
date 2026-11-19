@@ -1,0 +1,23 @@
+// lib/utils/validators.dart
+
+class Validators {
+  // Function to validate email format
+  static bool validateEmail(String email) {
+    final RegExp emailRegex = RegExp(
+      r'^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$',
+    );
+    return emailRegex.hasMatch(email);
+  }
+
+  // Function to validate username
+  static bool validateUsername(String username) {
+    // Username must be at least 3 characters long and can only contain letters, numbers, and underscores
+    final RegExp usernameRegex = RegExp(r'^[a-zA-Z0-9_]{3,}$');
+    return usernameRegex.hasMatch(username);
+  }
+
+  // Function to validate password (at least 6 characters)
+  static bool validatePassword(String password) {
+    return password.length >= 6;
+  }
+}

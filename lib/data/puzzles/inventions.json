@@ -1,0 +1,75 @@
+{
+  "category": "Inventions",
+  "puzzles": [
+    {
+      "text": "The filament is the heart of light.",
+      "author": "Lewis Howard Latimer",
+      "era": "1848-1928",
+      "biography": "Inventor and engineer who improved the incandescent light bulb by creating a carbon filament that made electric lighting practical and affordable.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "The traffic signal controls the flow of progress.",
+      "author": "Garrett Morgan",
+      "era": "1877-1963",
+      "biography": "Inventor who created the three-position traffic signal and the gas mask, saving countless lives through his innovations.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "Peanuts hold the key to agricultural revolution.",
+      "author": "George Washington Carver",
+      "era": "1864-1943",
+      "biography": "Agricultural scientist and inventor who developed hundreds of uses for peanuts, soybeans, and sweet potatoes to help Southern farmers.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "Blood plasma saves lives across all boundaries.",
+      "author": "Dr. Charles Drew",
+      "era": "1904-1950",
+      "biography": "Physician and medical researcher who developed improved techniques for blood storage and created the first blood banks.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "The elevator doors open opportunities for all.",
+      "author": "Alexander Miles",
+      "era": "1838-1918",
+      "biography": "Inventor who improved elevator safety by creating automatic opening and closing doors, making elevators much safer to use.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "The shoe sole that revolutionized footwear comfort.",
+      "author": "Jan Ernst Matzeliger",
+      "era": "1852-1889",
+      "biography": "Inventor who created the shoe lasting machine, which revolutionized the shoe industry by mechanizing shoe production.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "The refrigeration system that preserves our future.",
+      "author": "Frederick McKinley Jones",
+      "era": "1893-1961",
+      "biography": "Inventor who created portable refrigeration systems for trucks and trains, revolutionizing food transportation and preservation.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "The ice cream scoop brings joy to every serving.",
+      "author": "Alfred L. Cralle",
+      "era": "1866-1920",
+      "biography": "Inventor who created the ice cream scoop with a mechanical release, making serving ice cream much easier and more hygienic.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "The lawn sprinkler waters the seeds of progress.",
+      "author": "Elijah McCoy",
+      "era": "1844-1929",
+      "biography": "Inventor and engineer who created automatic lubrication systems for steam engines, coining the phrase 'the real McCoy.'",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "The pacemaker keeps hearts beating in rhythm.",
+      "author": "Otis Boykin",
+      "era": "1920-1982",
+      "biography": "Electrical engineer who invented the pacemaker control unit and resistors used in computers and missiles.",
+      "difficulty": "Medium"
+    }
+  ]
+}

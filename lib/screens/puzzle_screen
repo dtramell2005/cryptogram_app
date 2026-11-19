@@ -1,0 +1,828 @@
+import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:lottie/lottie.dart';
+import 'package:flutter_svg/flutter_svg.dart';
+import 'package:cryptogram_app/services/puzzle_service.dart';
+import 'package:cryptogram_app/core/provider/user_provider.dart';
+import 'achievements_page.dart';
+
+class PuzzleScreen extends StatefulWidget {
+  final PuzzleData? puzzleData;
+  final String? difficulty;
+
+  const PuzzleScreen({
+    super.key, 
+    this.puzzleData, 
+    this.difficulty = 'Medium'
+  });
+
+  @override
+  State<PuzzleScreen> createState() => _PuzzleScreenState();
+}
+
+class _PuzzleScreenState extends State<PuzzleScreen> with TickerProviderStateMixin {
+  late final PuzzleService _puzzleService;
+  late CryptogramPuzzle _currentPuzzle;
+  bool _isPuzzleSolved = false;
+  bool _showConfetti = false;
+  bool _showHints = false;
+  late AnimationController _hintController;
+  late AnimationController _successController;
+  final Map<String, TextEditingController> _letterControllers = {};
+  final Map<String, FocusNode> _focusNodes = {};
+
+  @override
+  void initState() {
+    super.initState();
+    _puzzleService = PuzzleService();
+    _hintController = AnimationController(
+      duration: const Duration(milliseconds: 300),
+      vsync: this,
+    );
+    _successController = AnimationController(
+      duration: const Duration(milliseconds: 500),
+      vsync: this,
+    );
+    _initializePuzzle();
+  }
+
+  @override
+  void dispose() {
+    _hintController.dispose();
+    _successController.dispose();
+    _letterControllers.values.forEach((controller) => controller.dispose());
+    _focusNodes.values.forEach((node) => node.dispose());
+    super.dispose();
+  }
+
+  void _initializePuzzle() {
+    if (widget.puzzleData != null) {
+      _currentPuzzle = _puzzleService.createCryptogramFromPuzzle(widget.puzzleData!);
+    } else {
+      // Get random puzzle if none provided
+      final randomPuzzle = _puzzleService.getRandomPuzzle();
+      _currentPuzzle = _puzzleService.generateCryptogram(
+        randomPuzzle.originalText, 
+        difficulty: widget.difficulty ?? 'Medium'
+      );
+    }
+    _setupControllers();
+  }
+
+  void _setupControllers() {
+    // Create controllers for each unique encrypted letter
+    final encryptedLetters = _currentPuzzle.encryptedText
+        .replaceAll(RegExp(r'[^A-Z]'), '')
+        .split('')
+        .toSet();
+
+    for (String letter in encryptedLetters) {
+      if (!_currentPuzzle.revealedLetters.contains(_getOriginalLetter(letter))) {
+        _letterControllers[letter] = TextEditingController();
+        _focusNodes[letter] = FocusNode();
+        
+        _letterControllers[letter]!.addListener(() {
+          _onLetterChanged(letter, _letterControllers[letter]!.text);
+        });
+      }
+    }
+  }
+
+  String _getOriginalLetter(String cipherLetter) {
+    for (String original in _currentPuzzle.cipher.keys) {
+      if (_currentPuzzle.cipher[original] == cipherLetter) {
+        return original;
+      }
+    }
+    return cipherLetter;
+  }
+
+  void _onLetterChanged(String cipherLetter, String userInput) {
+    if (userInput.isEmpty) {
+      setState(() {
+        _currentPuzzle.userSolution.remove(cipherLetter);
+      });
+      return;
+    }
+
+    final letter = userInput.toUpperCase();
+    if (RegExp(r'[A-Z]').hasMatch(letter)) {
+      setState(() {
+        _currentPuzzle.userSolution[cipherLetter] = letter;
+      });
+      _checkSolution();
+    }
+  }
+
+  void _checkSolution() {
+    if (_currentPuzzle.isCorrectSolution() && !_isPuzzleSolved) {
+      _handlePuzzleCompletion();
+    }
+  }
+
+  void _handlePuzzleCompletion() {
+    setState(() {
+      _isPuzzleSolved = true;
+      _showConfetti = true;
+    });
+
+    _successController.forward();
+
+    // Award hint coins to user
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    final coins = _getDifficultyReward(_currentPuzzle.difficulty);
+    userProvider.addHintCoins(coins);
+
+    // Hide confetti after animation
+    Future.delayed(const Duration(seconds: 3), () {
+      if (mounted) {
+        setState(() => _showConfetti = false);
+      }
+    });
+
+    // Check for achievements
+    _checkForAchievements();
+
+    // Show completion dialog
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (mounted) {
+        _showCompletionDialog();
+      }
+    });
+  }
+
+  int _getDifficultyReward(String difficulty) {
+    switch (difficulty.toLowerCase()) {
+      case 'easy':
+        return 5;
+      case 'medium':
+        return 10;
+      case 'hard':
+        return 20;
+      default:
+        return 10;
+    }
+  }
+
+  void _checkForAchievements() {
+    // This would integrate with your achievements system
+    // For now, just a placeholder
+  }
+
+  void _showCompletionDialog() {
+    final stats = _puzzleService.getPuzzleStats(_currentPuzzle);
+    final reward = _getDifficultyReward(_currentPuzzle.difficulty);
+
+    showDialog(
+      context: context,
+      barrierDismissible: false,
+      builder: (context) => AlertDialog(
+        title: const Row(
+          children: [
+            Icon(Icons.celebration, color: Colors.amber, size: 28),
+            SizedBox(width: 8),
+            Text('Puzzle Solved!'),
+          ],
+        ),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text('Difficulty: ${_currentPuzzle.difficulty}'),
+            Text('Accuracy: ${_currentPuzzle.getAccuracy().toStringAsFixed(1)}%'),
+            Text('Letters: ${stats.totalLetters}'),
+            Text('Words: ${stats.wordCount}'),
+            const SizedBox(height: 12),
+            Container(
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.green.shade50,
+                borderRadius: BorderRadius.circular(8),
+                border: Border.all(color: Colors.green.shade200),
+              ),
+              child: Row(
+                children: [
+                  const Icon(Icons.monetization_on, color: Colors.amber),
+                  const SizedBox(width: 8),
+                  Text('Earned $reward hint coins!'),
+                ],
+              ),
+            ),
+            if (widget.puzzleData != null) ...[
+              const SizedBox(height: 12),
+              const Text('Historical Context:', style: TextStyle(fontWeight: FontWeight.bold)),
+              Text(widget.puzzleData!.historicalContext),
+            ],
+          ],
+        ),
+        actions: [
+          TextButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              _generateNewPuzzle();
+            },
+            child: const Text('New Puzzle'),
+          ),
+          ElevatedButton(
+            onPressed: () {
+              Navigator.of(context).pop();
+              Navigator.of(context).pop();
+            },
+            child: const Text('Back to Menu'),
+          ),
+        ],
+      ),
+    );
+  }
+
+  void _generateNewPuzzle() {
+    setState(() {
+      _isPuzzleSolved = false;
+      _showHints = false;
+    });
+
+    _letterControllers.clear();
+    _focusNodes.clear();
+
+    final randomPuzzle = _puzzleService.getRandomPuzzle();
+    _currentPuzzle = _puzzleService.generateCryptogram(
+      randomPuzzle.originalText, 
+      difficulty: widget.difficulty ?? 'Medium'
+    );
+    
+    _setupControllers();
+    _successController.reset();
+  }
+
+  void _toggleHints() {
+    setState(() {
+      _showHints = !_showHints;
+    });
+
+    if (_showHints) {
+      _hintController.forward();
+    } else {
+      _hintController.reverse();
+    }
+  }
+
+  void _useHintCoin() {
+    final userProvider = Provider.of<UserProvider>(context, listen: false);
+    if (userProvider.currentUser!.hintCoins <= 0) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('Not enough hint coins! Solve more puzzles to earn coins.'),
+          backgroundColor: Colors.orange,
+        ),
+      );
+      return;
+    }
+
+    // Find an unsolved letter to reveal
+    final unsolvedLetters = _currentPuzzle.encryptedText
+        .replaceAll(RegExp(r'[^A-Z]'), '')
+        .split('')
+        .where((letter) => 
+          !_currentPuzzle.userSolution.containsKey(letter) &&
+          !_currentPuzzle.revealedLetters.contains(_getOriginalLetter(letter)))
+        .toSet()
+        .toList();
+
+    if (unsolvedLetters.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text('All letters are already solved!'),
+          backgroundColor: Colors.blue,
+        ),
+      );
+      return;
+    }
+
+    // Reveal a random unsolved letter
+    final randomLetter = unsolvedLetters[DateTime.now().millisecond % unsolvedLetters.length];
+    final originalLetter = _getOriginalLetter(randomLetter);
+
+    setState(() {
+      _currentPuzzle.userSolution[randomLetter] = originalLetter;
+    });
+
+    if (_letterControllers.containsKey(randomLetter)) {
+      _letterControllers[randomLetter]!.text = originalLetter;
+    }
+
+    userProvider.spendHintCoins(1);
+
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        content: Text('Revealed: $randomLetter → $originalLetter'),
+        backgroundColor: Colors.green,
+      ),
+    );
+
+    _checkSolution();
+  }
+  @override
+  Widget build(BuildContext context) {
+    final stats = _puzzleService.getPuzzleStats(_currentPuzzle);
+    final userProvider = Provider.of<UserProvider>(context);
+
+    return Scaffold(
+      appBar: AppBar(
+        title: Text('${_currentPuzzle.difficulty} Cryptogram'),
+        backgroundColor: Theme.of(context).primaryColor,
+        foregroundColor: Colors.white,
+        actions: [
+          // Hint coins display
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 4),
+            margin: const EdgeInsets.only(right: 8, top: 8, bottom: 8),
+            decoration: BoxDecoration(
+              color: Colors.amber.shade100,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.amber.shade300),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                const Icon(Icons.monetization_on, color: Colors.amber, size: 16),
+                const SizedBox(width: 4),
+                Text(
+                  '${userProvider.currentUser?.hintCoins ?? 0}',
+                  style: const TextStyle(color: Colors.black87, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+          ),
+          // Achievements button
+          IconButton(
+            icon: const Icon(Icons.emoji_events),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (context) => const AchievementsPage()),
+              );
+            },
+          ),
+        ],
+      ),
+      body: Stack(
+        children: [
+          SingleChildScrollView(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                // Puzzle info card
+                Card(
+                  elevation: 4,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Text(
+                              'Difficulty: ${_currentPuzzle.difficulty}',
+                              style: TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.bold,
+                                color: _getDifficultyColor(_currentPuzzle.difficulty),
+                              ),
+                            ),
+                            Text(
+                              'Progress: ${_currentPuzzle.getAccuracy().toStringAsFixed(0)}%',
+                              style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500),
+                            ),
+                          ],
+                        ),
+                        const SizedBox(height: 8),
+                        Row(
+                          children: [
+                            Icon(Icons.timer, size: 16, color: Colors.grey[600]),
+                            const SizedBox(width: 4),
+                            Text(
+                              'Est. time: ${stats.formattedTime}',
+                              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                            ),
+                            const SizedBox(width: 16),
+                            Icon(Icons.text_fields, size: 16, color: Colors.grey[600]),
+                            const SizedBox(width: 4),
+                            Text(
+                              '${stats.totalLetters} letters',
+                              style: TextStyle(color: Colors.grey[600], fontSize: 12),
+                            ),
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Cryptogram display
+                Card(
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Cryptogram:',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildCryptogramDisplay(),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Solution input area
+                Card(
+                  elevation: 2,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        const Text(
+                          'Your Solution:',
+                          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(height: 12),
+                        _buildSolutionDisplay(),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 20),
+
+                // Letter substitution grid
+                if (!_isPuzzleSolved) _buildLetterGrid(),
+
+                const SizedBox(height: 20),
+
+                // Action buttons
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                  children: [
+                    ElevatedButton.icon(
+                      onPressed: _toggleHints,
+                      icon: Icon(_showHints ? Icons.visibility_off : Icons.lightbulb),
+                      label: Text(_showHints ? 'Hide Hints' : 'Show Hints'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.blue,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: _useHintCoin,
+                      icon: const Icon(Icons.help),
+                      label: const Text('Use Hint'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.amber,
+                        foregroundColor: Colors.black,
+                      ),
+                    ),
+                    ElevatedButton.icon(
+                      onPressed: _generateNewPuzzle,
+                      icon: const Icon(Icons.refresh),
+                      label: const Text('New Puzzle'),
+                      style: ElevatedButton.styleFrom(
+                        backgroundColor: Colors.green,
+                        foregroundColor: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
+
+                // Hints section
+                AnimatedSize(
+                  duration: const Duration(milliseconds: 300),
+                  child: _showHints ? _buildHintsSection() : const SizedBox.shrink(),
+                ),
+
+                const SizedBox(height: 100), // Extra space for scrolling
+              ],
+            ),
+          ),
+
+          // Confetti overlay
+          if (_showConfetti)
+            IgnorePointer(
+              child: Lottie.asset(
+                'assets/animations/confetti.json',
+                width: MediaQuery.of(context).size.width,
+                repeat: false,
+              ),
+            ),
+
+          // Success overlay
+          if (_isPuzzleSolved)
+            IgnorePointer(
+              child: Container(
+                color: Colors.black.withOpacity(0.1),
+                child: Center(
+                  child: ScaleTransition(
+                    scale: _successController,
+                    child: Card(
+                      elevation: 8,
+                      child: Padding(
+                        padding: const EdgeInsets.all(24),
+                        child: Column(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            const Icon(
+                              Icons.celebration,
+                              color: Colors.amber,
+                              size: 48,
+                            ),
+                            const SizedBox(height: 16),
+                            const Text(
+                              'Puzzle Solved!',
+                              style: TextStyle(
+                                fontSize: 24,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.green,
+                              ),
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Color _getDifficultyColor(String difficulty) {
+    switch (difficulty.toLowerCase()) {
+      case 'easy':
+        return Colors.green;
+      case 'medium':
+        return Colors.orange;
+      case 'hard':
+        return Colors.red;
+      default:
+        return Colors.blue;
+    }
+  }
+
+  Widget _buildCryptogramDisplay() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.grey[50],
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.grey[300]!),
+      ),
+      child: Text(
+        _currentPuzzle.encryptedText,
+        style: const TextStyle(
+          fontSize: 18,
+          fontFamily: 'Courier',
+          letterSpacing: 2,
+          height: 1.8,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _buildSolutionDisplay() {
+    return Container(
+      width: double.infinity,
+      padding: const EdgeInsets.all(12),
+      decoration: BoxDecoration(
+        color: Colors.blue[50],
+        borderRadius: BorderRadius.circular(8),
+        border: Border.all(color: Colors.blue[200]!),
+      ),
+      child: Text(
+        _currentPuzzle.currentSolutionText,
+        style: const TextStyle(
+          fontSize: 18,
+          fontFamily: 'Courier',
+          letterSpacing: 2,
+          height: 1.8,
+          fontWeight: FontWeight.w500,
+        ),
+        textAlign: TextAlign.center,
+      ),
+    );
+  }
+
+  Widget _buildLetterGrid() {
+    // Get unique encrypted letters that need solving
+    final encryptedLetters = _currentPuzzle.encryptedText
+        .replaceAll(RegExp(r'[^A-Z]'), '')
+        .split('')
+        .toSet()
+        .where((letter) => 
+          !_currentPuzzle.revealedLetters.contains(_getOriginalLetter(letter)))
+        .toList()
+      ..sort();
+
+    if (encryptedLetters.isEmpty) return const SizedBox.shrink();
+
+    return Card(
+      elevation: 2,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Text(
+              'Letter Substitutions:',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+            const SizedBox(height: 12),
+            Wrap(
+              spacing: 8,
+              runSpacing: 8,
+              children: encryptedLetters.map((letter) => _buildLetterInput(letter)).toList(),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildLetterInput(String cipherLetter) {
+    final isRevealed = _currentPuzzle.revealedLetters.contains(_getOriginalLetter(cipherLetter));
+    final controller = _letterControllers[cipherLetter];
+    final focusNode = _focusNodes[cipherLetter];
+
+    return Container(
+      width: 60,
+      child: Column(
+        children: [
+          // Cipher letter
+          Container(
+            width: 40,
+            height: 40,
+            decoration: BoxDecoration(
+              color: Colors.grey[200],
+              borderRadius: BorderRadius.circular(6),
+              border: Border.all(color: Colors.grey[400]!),
+            ),
+            child: Center(
+              child: Text(
+                cipherLetter,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Courier',
+                ),
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          // Down arrow
+          const Icon(Icons.keyboard_arrow_down, size: 16, color: Colors.grey),
+          const SizedBox(height: 4),
+          // Input field
+          if (isRevealed)
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: Colors.green[100],
+                borderRadius: BorderRadius.circular(6),
+                border: Border.all(color: Colors.green[400]!),
+              ),
+              child: Center(
+                child: Text(
+                  _getOriginalLetter(cipherLetter),
+                  style: const TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                    fontFamily: 'Courier',
+                    color: Colors.green,
+                  ),
+                ),
+              ),
+            )
+          else
+            SizedBox(
+              width: 40,
+              height: 40,
+              child: TextField(
+                controller: controller,
+                focusNode: focusNode,
+                textAlign: TextAlign.center,
+                maxLength: 1,
+                style: const TextStyle(
+                  fontSize: 16,
+                  fontWeight: FontWeight.bold,
+                  fontFamily: 'Courier',
+                ),
+                decoration: InputDecoration(
+                  counterText: '',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(6),
+                  ),
+                  contentPadding: EdgeInsets.zero,
+                  fillColor: Colors.white,
+                  filled: true,
+                ),
+                onChanged: (value) {
+                  if (value.isNotEmpty) {
+                    // Auto-focus to next field
+                    final currentIndex = _letterControllers.keys.toList().indexOf(cipherLetter);
+                    if (currentIndex < _letterControllers.length - 1) {
+                      final nextLetter = _letterControllers.keys.toList()[currentIndex + 1];
+                      _focusNodes[nextLetter]?.requestFocus();
+                    }
+                  }
+                },
+              ),
+            ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildHintsSection() {
+    if (_currentPuzzle.hints.isEmpty && _currentPuzzle.revealedLetters.isEmpty) {
+      return const Card(
+        child: Padding(
+          padding: EdgeInsets.all(16),
+          child: Text(
+            'No hints available for this difficulty level.',
+            style: TextStyle(fontStyle: FontStyle.italic),
+          ),
+        ),
+      );
+    }
+
+    return Card(
+      elevation: 2,
+      child: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const Row(
+              children: [
+                Icon(Icons.lightbulb, color: Colors.amber, size: 20),
+                SizedBox(width: 8),
+                Text(
+                  'Hints:',
+                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                ),
+              ],
+            ),
+            const SizedBox(height: 12),
+            if (_currentPuzzle.revealedLetters.isNotEmpty)
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: BoxDecoration(
+                  color: Colors.green[50],
+                  borderRadius: BorderRadius.circular(6),
+                  border: Border.all(color: Colors.green[200]!),
+                ),
+                child: Text(
+                  'Revealed letters: ${_currentPuzzle.revealedLetters.join(', ')}',
+                  style: const TextStyle(color: Colors.green, fontWeight: FontWeight.w500),
+                ),
+              ),
+            if (_currentPuzzle.revealedLetters.isNotEmpty && _currentPuzzle.hints.isNotEmpty)
+              const SizedBox(height: 8),
+            ..._currentPuzzle.hints.map((hint) => Padding(
+              padding: const EdgeInsets.only(bottom: 4),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  const Text('• ', style: TextStyle(fontWeight: FontWeight.bold)),
+                  Expanded(child: Text(hint)),
+                ],
+              ),
+            )),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+// Helper class for achievement data
+class Achievement {
+  final String title;
+  final String assetPath;
+  final String message;
+
+  const Achievement(this.title, this.assetPath, this.message);
+}

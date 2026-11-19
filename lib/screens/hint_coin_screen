@@ -1,0 +1,30 @@
+import 'package:flutter/material.dart';
+
+class HintCoinScreen extends StatelessWidget {
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: Text('Hint Coins')),
+      body: Column(
+        children: [
+          Text('Current Hint Coins: 20'),
+          Text('Used on current puzzle: 5'),
+          ElevatedButton(
+            onPressed: () {
+              // Logic to watch ads for free hint coins
+            },
+            child: Text('Watch Ad for Free Hint Coin'),
+          ),
+          Text('Pricing: 99 cents for 20, $1.99 for 60'),
+          ElevatedButton(
+            onPressed: () {
+              // Logic to go back
+              Navigator.pop(context);
+            },
+            child: Text('Go Back'),
+          ),
+        ],
+      ),
+    );
+  }
+}

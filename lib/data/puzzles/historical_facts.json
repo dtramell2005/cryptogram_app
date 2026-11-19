@@ -1,0 +1,75 @@
+{
+  "category": "Historical Facts",
+  "puzzles": [
+    {
+      "text": "Benjamin Banneker designed the layout of Washington DC.",
+      "author": "Historical Record",
+      "era": "1731-1806",
+      "biography": "Benjamin Banneker was a mathematician, astronomer, and surveyor who helped design the street layout of Washington DC.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Mary McLeod Bethune founded Bethune Cookman University.",
+      "author": "Historical Record",
+      "era": "1875-1955",
+      "biography": "Mary McLeod Bethune was an educator and civil rights leader who founded what became Bethune-Cookman University.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Crispus Attucks was the first casualty of the Boston Massacre.",
+      "author": "Historical Record",
+      "era": "1723-1770",
+      "biography": "Crispus Attucks was a dockworker who became the first person killed in the Boston Massacre, making him the first casualty of the American Revolution.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Thurgood Marshall argued 32 cases before the Supreme Court.",
+      "author": "Historical Record",
+      "era": "1908-1993",
+      "biography": "Thurgood Marshall was a lawyer and civil rights activist who won 29 of 32 Supreme Court cases and later became the first Black Supreme Court Justice.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Katherine Johnson calculated trajectories for NASA space missions.",
+      "author": "Historical Record",
+      "era": "1918-2020",
+      "biography": "Katherine Johnson was a mathematician whose precise calculations of orbital mechanics at NASA helped ensure the success of U.S. spaceflights.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Jackie Robinson broke baseball's color barrier in 1947.",
+      "author": "Historical Record",
+      "era": "1919-1972",
+      "biography": "Jackie Robinson became the first Black player in Major League Baseball in the modern era, breaking the sport's racial segregation.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "The Tuskegee Airmen flew over 15000 combat missions in WWII.",
+      "author": "Historical Record",
+      "era": "1941-1946",
+      "biography": "The Tuskegee Airmen were the first Black military aviators in the U.S. Army Air Corps, proving their excellence in combat during World War II.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Madam CJ Walker became America's first female self made millionaire.",
+      "author": "Historical Record",
+      "era": "1867-1919",
+      "biography": "Sarah Breedlove, known as Madam C.J. Walker, built a beauty empire and became one of the wealthiest self-made women in America.",
+      "difficulty": "Hard"
+    },
+    {
+      "text": "Rosa Parks sparked the Montgomery Bus Boycott.",
+      "author": "Historical Record",
+      "era": "1913-2005",
+      "biography": "Rosa Parks was a civil rights activist whose refusal to give up her bus seat sparked the Montgomery Bus Boycott and the civil rights movement.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "Phillis Wheatley was the first published African American poet.",
+      "author": "Historical Record",
+      "era": "1753-1784",
+      "biography": "Phillis Wheatley was enslaved but became the first African American to publish a book of poetry, proving Black intellectual capability.",
+      "difficulty": "Hard"
+    }
+  ]
+}

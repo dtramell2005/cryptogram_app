@@ -1,0 +1,61 @@
+{
+  "category": "Sports Legends",
+  "puzzles": [
+    {
+      "text": "I broke baseball's color barrier when I joined the Brooklyn Dodgers.",
+      "author": "Jackie Robinson",
+      "era": "1919-1972",
+      "biography": "Jackie Robinson was a baseball player who broke the color barrier in Major League Baseball in 1947.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I am known as the Greatest and was a heavyweight boxing champion.",
+      "author": "Muhammad Ali",
+      "era": "1942-2016",
+      "biography": "Muhammad Ali was a professional boxer and activist, widely regarded as one of the greatest heavyweight boxers of all time.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I am considered the greatest basketball player of all time.",
+      "author": "Michael Jordan",
+      "era": "1963-present",
+      "biography": "Michael Jordan is a former professional basketball player who played 15 seasons in the NBA and won six championships with the Chicago Bulls.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I dominated tennis and won 23 Grand Slam singles titles.",
+      "author": "Serena Williams",
+      "era": "1981-present",
+      "biography": "Serena Williams is a professional tennis player who has won 23 Grand Slam singles titles, the most by any player in the Open Era.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I won four Olympic gold medals in track and field at the 1936 Olympics.",
+      "author": "Jesse Owens",
+      "era": "1913-1980",
+      "biography": "Jesse Owens was a track and field athlete who specialized in sprints and long jump, winning four gold medals at the 1936 Olympics.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the golfer who broke barriers and won 15 major championships.",
+      "author": "Tiger Woods",
+      "era": "1975-present",
+      "biography": "Tiger Woods is a professional golfer who has won 15 major golf championships and is considered one of the greatest golfers of all time.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I was the first African American to coach in the NFL and won a Super Bowl.",
+      "author": "Tony Dungy",
+      "era": "1955-present",
+      "biography": "Tony Dungy is a former NFL player and coach who became the first African American head coach to win a Super Bowl.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I revolutionized basketball with my speed and became known as Mr. Basketball.",
+      "author": "Magic Johnson",
+      "era": "1959-present",
+      "biography": "Magic Johnson is a retired basketball player who played for the Los Angeles Lakers and is considered one of the greatest point guards of all time.",
+      "difficulty": "Easy"
+    }
+  ]
+}

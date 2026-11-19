@@ -1,0 +1,61 @@
+{
+  "category": "Arts & Entertainment",
+  "puzzles": [
+    {
+      "text": "I am the first African American woman to win an Academy Award.",
+      "author": "Hattie McDaniel",
+      "era": "1893-1952",
+      "biography": "Hattie McDaniel was an actress and singer who won the Academy Award for Best Supporting Actress for her role in Gone with the Wind.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am known as the King of Pop music.",
+      "author": "Michael Jackson",
+      "era": "1958-2009",
+      "biography": "Michael Jackson was an American singer, songwriter, and dancer who became one of the most significant cultural figures of the 20th century.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I broke barriers as the first African American to star in a network television series.",
+      "author": "Diahann Carroll",
+      "era": "1935-2019",
+      "biography": "Diahann Carroll was an actress and singer who starred in Julia, becoming the first African American woman to star in her own television series.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the jazz legend known for my trumpet and gravelly voice.",
+      "author": "Louis Armstrong",
+      "era": "1901-1971",
+      "biography": "Louis Armstrong was a trumpeter and vocalist who was among the most influential figures in jazz music history.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the Queen of Soul music.",
+      "author": "Aretha Franklin",
+      "era": "1942-2018",
+      "biography": "Aretha Franklin was a singer and songwriter known for her powerful voice and hits like Respect and Natural Woman.",
+      "difficulty": "Easy"
+    },
+    {
+      "text": "I choreographed and starred in many groundbreaking dance productions.",
+      "author": "Alvin Ailey",
+      "era": "1931-1989",
+      "biography": "Alvin Ailey was a choreographer and activist who founded the Alvin Ailey American Dance Theater.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the filmmaker who directed Black Panther and Fruitvale Station.",
+      "author": "Ryan Coogler",
+      "era": "1986-present",
+      "biography": "Ryan Coogler is a film director and screenwriter known for directing Creed, Black Panther, and Fruitvale Station.",
+      "difficulty": "Medium"
+    },
+    {
+      "text": "I am the talk show host known as the Queen of All Media.",
+      "author": "Oprah Winfrey",
+      "era": "1954-present",
+      "biography": "Oprah Winfrey is a media executive, actress, and talk show host who became one of the most influential women in the world.",
+      "difficulty": "Easy"
+    }
+  ]
+}

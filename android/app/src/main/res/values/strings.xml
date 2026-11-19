@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <string name="app_name">CRYPTOGRAM: THE FBA EDITION</string>
+  <!-- keep alternate key referenced by manifest if present -->
+  <string name="cryptogram_app">CRYPTOGRAM: THE FBA EDITION</string>
+</resources>
