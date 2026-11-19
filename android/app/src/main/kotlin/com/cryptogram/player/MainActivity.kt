@@ -1,4 +1,4 @@
-package com.cryptogram.play
+package com.cryptogram.player
 
 import io.flutter.embedding.android.FlutterFragmentActivity
 
