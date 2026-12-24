@@ -34,7 +34,7 @@ android {
     defaultConfig {
         applicationId = "com.cryptogram.player"
         minSdk = 24
-        targetSdk = flutter.targetSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }

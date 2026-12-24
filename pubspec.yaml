@@ -2,7 +2,7 @@ name: cryptogram_app
 description: "A puzzle game with encrypted messages and customizable avatars."
 publish_to: 'none'
 
-version: 1.0.0+2
+version: 1.0.0+3
 
 environment:
   sdk: '>=3.8.1 <4.0.0'
