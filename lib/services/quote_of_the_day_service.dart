@@ -4,34 +4,53 @@ import 'package:cryptogram_app/services/quotes_service.dart';
 
 class QuoteOfTheDayService {
   static const String _lastQuoteIndexKey = 'quote_of_the_day_index';
-  static const String _lastQuoteDateKey = 'quote_of_the_day_date';
+  static const String _lastQuoteTimestampKey = 'quote_of_the_day_timestamp';
+  static const String _legacyLastQuoteDateKey = 'quote_of_the_day_date';
   static const String _usedQuotesKey = 'used_quotes_indices';
+  static const Duration _quoteDuration = Duration(hours: 24);
   
+  QuoteOfTheDayService({DateTime Function()? clock})
+      : _clock = clock ?? DateTime.now;
+
   final QuotesService _quotesService = QuotesService();
+  final DateTime Function() _clock;
   
-  /// Get the quote of the day for today
+  /// Get the quote that is current for this 24-hour period.
   Future<Quote> getQuoteOfTheDay() async {
     final prefs = await SharedPreferences.getInstance();
-    final today = _getTodayDateString();
-    final lastQuoteDate = prefs.getString(_lastQuoteDateKey);
+    final now = _clock();
+    final lastQuoteTimestamp = prefs.getInt(_lastQuoteTimestampKey);
+    final lastQuoteTime = lastQuoteTimestamp == null
+        ? null
+        : DateTime.fromMillisecondsSinceEpoch(lastQuoteTimestamp);
     
-    // If it's a new day, get a new quote
-    if (lastQuoteDate != today) {
+    if (lastQuoteTime == null ||
+        now.difference(lastQuoteTime) >= _quoteDuration) {
       final newQuote = await _getNextUnusedQuote();
-      await _saveQuoteOfTheDay(newQuote, today);
+      await _saveQuoteOfTheDay(newQuote, now);
       return newQuote;
     }
     
-    // Return today's quote if it's the same day
     final lastQuoteIndex = prefs.getInt(_lastQuoteIndexKey);
     if (lastQuoteIndex != null) {
       return _quotesService.getQuoteByIndex(lastQuoteIndex);
     }
     
-    // Fallback: get a new quote if no saved quote exists
     final newQuote = await _getNextUnusedQuote();
-    await _saveQuoteOfTheDay(newQuote, today);
+    await _saveQuoteOfTheDay(newQuote, now);
     return newQuote;
+  }
+
+  /// Get the time remaining before the current quote expires.
+  Future<Duration> getTimeUntilNextQuote() async {
+    final prefs = await SharedPreferences.getInstance();
+    final lastQuoteTimestamp = prefs.getInt(_lastQuoteTimestampKey);
+    if (lastQuoteTimestamp == null) return Duration.zero;
+
+    final lastQuoteTime =
+        DateTime.fromMillisecondsSinceEpoch(lastQuoteTimestamp);
+    final remaining = _quoteDuration - _clock().difference(lastQuoteTime);
+    return remaining.isNegative ? Duration.zero : remaining;
   }
   
   /// Get the next unused quote from the available quotes
@@ -72,7 +91,7 @@ class QuoteOfTheDayService {
   }
   
   /// Save the current quote of the day
-  Future<void> _saveQuoteOfTheDay(Quote quote, String date) async {
+  Future<void> _saveQuoteOfTheDay(Quote quote, DateTime savedAt) async {
     final prefs = await SharedPreferences.getInstance();
     final allQuotes = _quotesService.getAllQuotes();
     
@@ -86,9 +105,12 @@ class QuoteOfTheDayService {
     }
     
     if (quoteIndex != -1) {
-      // Save the quote index and date
+      // Save the quote index and its 24-hour expiration start.
       await prefs.setInt(_lastQuoteIndexKey, quoteIndex);
-      await prefs.setString(_lastQuoteDateKey, date);
+      await prefs.setInt(
+        _lastQuoteTimestampKey,
+        savedAt.millisecondsSinceEpoch,
+      );
       
       // Add this quote to the used quotes list
       final usedQuotesJson = prefs.getStringList(_usedQuotesKey) ?? [];
@@ -105,12 +127,6 @@ class QuoteOfTheDayService {
     await prefs.remove(_usedQuotesKey);
   }
   
-  /// Get today's date as a string (YYYY-MM-DD format)
-  String _getTodayDateString() {
-    final now = DateTime.now();
-    return '${now.year}-${now.month.toString().padLeft(2, '0')}-${now.day.toString().padLeft(2, '0')}';
-  }
-  
   /// Get statistics about quote usage
   Future<Map<String, int>> getQuoteStats() async {
     final prefs = await SharedPreferences.getInstance();
@@ -124,19 +140,21 @@ class QuoteOfTheDayService {
     };
   }
   
-  /// Check if today's quote has been set
+  /// Check if a quote is set and still within its 24-hour period.
   Future<bool> hasTodaysQuote() async {
     final prefs = await SharedPreferences.getInstance();
-    final today = _getTodayDateString();
-    final lastQuoteDate = prefs.getString(_lastQuoteDateKey);
-    return lastQuoteDate == today;
+    final lastQuoteTimestamp = prefs.getInt(_lastQuoteTimestampKey);
+    if (lastQuoteTimestamp == null) return false;
+
+    final lastQuoteTime =
+        DateTime.fromMillisecondsSinceEpoch(lastQuoteTimestamp);
+    return _clock().difference(lastQuoteTime) < _quoteDuration;
   }
   
   /// Manually advance to next quote (for testing purposes)
   Future<Quote> getNextQuote() async {
-    final today = _getTodayDateString();
     final newQuote = await _getNextUnusedQuote();
-    await _saveQuoteOfTheDay(newQuote, today);
+    await _saveQuoteOfTheDay(newQuote, _clock());
     return newQuote;
   }
   
@@ -144,7 +162,8 @@ class QuoteOfTheDayService {
   Future<void> resetAllData() async {
     final prefs = await SharedPreferences.getInstance();
     await prefs.remove(_lastQuoteIndexKey);
-    await prefs.remove(_lastQuoteDateKey);
+    await prefs.remove(_lastQuoteTimestampKey);
+    await prefs.remove(_legacyLastQuoteDateKey);
     await prefs.remove(_usedQuotesKey);
   }
 }

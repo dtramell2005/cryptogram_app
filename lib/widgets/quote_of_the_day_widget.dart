@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:cryptogram_app/services/quote_of_the_day_service.dart';
 import 'package:cryptogram_app/services/quotes_service.dart';
@@ -19,32 +20,63 @@ class QuoteOfTheDayWidget extends StatefulWidget {
   State<QuoteOfTheDayWidget> createState() => _QuoteOfTheDayWidgetState();
 }
 
-class _QuoteOfTheDayWidgetState extends State<QuoteOfTheDayWidget> {
+class _QuoteOfTheDayWidgetState extends State<QuoteOfTheDayWidget>
+    with WidgetsBindingObserver {
   final QuoteOfTheDayService _quoteService = QuoteOfTheDayService();
   Quote? _currentQuote;
   Map<String, int>? _stats;
   bool _isLoading = true;
+  bool _isLoadingQuote = false;
+  Timer? _refreshTimer;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     _loadQuoteOfTheDay();
   }
 
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    _refreshTimer?.cancel();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.resumed) {
+      _loadQuoteOfTheDay();
+    }
+  }
+
   Future<void> _loadQuoteOfTheDay() async {
+    if (_isLoadingQuote) return;
+    _isLoadingQuote = true;
+    _refreshTimer?.cancel();
+
     try {
       final quote = await _quoteService.getQuoteOfTheDay();
       final stats = await _quoteService.getQuoteStats();
+      if (!mounted) return;
       setState(() {
         _currentQuote = quote;
         _stats = stats;
         _isLoading = false;
       });
+
+      final timeUntilNextQuote =
+          await _quoteService.getTimeUntilNextQuote();
+      if (!mounted) return;
+      _refreshTimer = Timer(timeUntilNextQuote, _loadQuoteOfTheDay);
     } catch (e) {
+      if (!mounted) return;
       setState(() {
         _isLoading = false;
       });
       debugPrint('Error loading quote of the day: $e');
+    } finally {
+      _isLoadingQuote = false;
     }
   }
 
