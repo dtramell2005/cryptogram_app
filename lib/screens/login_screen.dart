@@ -18,6 +18,7 @@ class _LoginScreenState extends State<LoginScreen> {
   final TextEditingController _emailController = TextEditingController();
   final TextEditingController _passwordController = TextEditingController();
   bool _isLoading = false;
+  bool _isResettingPassword = false;
   bool _obscurePassword = true;
   String? _errorMessage;
 
@@ -90,11 +91,50 @@ class _LoginScreenState extends State<LoginScreen> {
     NavigationService.navigateTo(AppRoutes.register);
   }
 
-  void _handlePasswordReset() {
-    // Placeholder for password reset functionality
-    ScaffoldMessenger.of(context).showSnackBar(
-      const SnackBar(content: Text('Password reset functionality coming soon')),
-    );
+  Future<void> _handlePasswordReset() async {
+    final email = _emailController.text.trim();
+    if (email.isEmpty || !email.contains('@')) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Enter a valid email address first.')),
+      );
+      return;
+    }
+
+    setState(() => _isResettingPassword = true);
+    try {
+      final userProvider = Provider.of<UserProvider>(context, listen: false);
+      await userProvider.resetPassword(email);
+
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(
+          content: Text(
+            'If an account exists for that email, password reset instructions have been sent.',
+          ),
+        ),
+      );
+    } catch (e) {
+      if (!mounted) return;
+      final errorMessage = e.toString();
+      late final String message;
+      if (errorMessage.contains('user-not-found')) {
+        message =
+            'If an account exists for that email, password reset instructions have been sent.';
+      } else if (errorMessage.contains('invalid-email')) {
+        message = 'Please enter a valid email address.';
+      } else if (errorMessage.contains('too-many-requests')) {
+        message = 'Too many requests. Please wait before trying again.';
+      } else if (errorMessage.contains('network-request-failed')) {
+        message = 'Network error. Check your connection and try again.';
+      } else {
+        message = 'Could not send the password reset email. Please try again.';
+      }
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(message)),
+      );
+    } finally {
+      if (mounted) setState(() => _isResettingPassword = false);
+    }
   }
 
   @override
@@ -186,10 +226,11 @@ class _LoginScreenState extends State<LoginScreen> {
                 Align(
                   alignment: Alignment.centerRight,
                   child: TextButton(
-                    onPressed: _handlePasswordReset,
-                    child: const Text(
-                      'Forgot Password?',
-                      style: TextStyle(color: Colors.green),
+                    onPressed:
+                        _isResettingPassword ? null : _handlePasswordReset,
+                    child: Text(
+                      _isResettingPassword ? 'Sending...' : 'Forgot Password?',
+                      style: const TextStyle(color: Colors.green),
                     ),
                   ),
                 ),

@@ -60,11 +60,11 @@ const List<Quote> inventionsQuotes = [
     biography: "Inventor who created portable refrigeration systems for trucks and trains, revolutionizing food transportation and preservation.",
   ),
   Quote(
-    text: "The ice cream scoop brings joy to every serving.",
+    text: "Alfred L. Cralle patented an ice-cream mold and disher in 1897.",
     author: "Alfred L. Cralle",
     category: "Inventions",
     era: "1866-1920",
-    biography: "Inventor who created the ice cream scoop with a mechanical release, making serving ice cream much easier and more hygienic.",
+    biography: "Inventor whose U.S. Patent 576,395 for an ice-cream mold and disher was granted on February 2, 1897.",
   ),
   Quote(
     text: "The lawn sprinkler waters the seeds of progress.",
@@ -79,13 +79,6 @@ const List<Quote> inventionsQuotes = [
     category: "Inventions",
     era: "1920-1982",
     biography: "Electrical engineer who invented the pacemaker control unit and resistors.",
-  ),
-  Quote(
-    text: "I invented the ice cream scoop in 1897.",
-    author: "Alfred Cralle",
-    category: "Inventions",
-    era: "1866-1920",
-    biography: "Businessman and inventor who revolutionized how ice cream was served and enjoyed.",
   ),
   Quote(
     text: "Madam C.J. Walker, pioneer in the invention of beauty and haircare products.",
